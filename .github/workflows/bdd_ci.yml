@@ -25,3 +25,4 @@ jobs:
       # 4. 自動執行 BDD 測試並產出報告
       - name: 執行 BDD 驗收測試
         run: behave --lang zh-TW
+        
