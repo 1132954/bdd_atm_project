@@ -1,0 +1,27 @@
+name: BDD 自動化驗收與活文件
+
+# 每次 push 程式碼或發起 PR 時自動觸發
+on: [push, pull_request]
+
+jobs:
+  bdd-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 下載專案程式碼
+      - name: 取得程式碼
+        uses: actions/checkout@v4
+
+      # 2. 設定 Python 環境
+      - name: 設定 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 3. 安裝 behave 套件
+      - name: 安裝相依套件
+        run: pip install -r requirements.txt
+
+      # 4. 自動執行 BDD 測試並產出報告
+      - name: 執行 BDD 驗收測試
+        run: behave --lang zh-TW
