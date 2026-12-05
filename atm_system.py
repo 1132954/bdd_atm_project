@@ -13,8 +13,8 @@ class ATM:
 
     def withdraw(self, amount: int) -> Result:
         # 故意註解掉負數防呆，觸發紅燈抓錯：
-        if amount <= 0:
-            return Result("拒絕：金額無效", 0, self.balance)
+        #if amount <= 0:
+        #    return Result("拒絕：金額無效", 0, self.balance)
         if amount > self.daily_limit:
             return Result("拒絕：超過上限", 0, self.balance)
         if amount > self.balance:
